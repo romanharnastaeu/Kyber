@@ -663,6 +663,8 @@ void ModLoader::Render()
     }
 }
 
+unsigned long long ResourceUnregisterProbeHk(unsigned long long registry, unsigned long long resource, unsigned long long a3, unsigned long long a4);
+
 void ResourceManagerUpdateResourcesHk(void* inst, bool newTick, bool forced)
 {
     static auto trampoline = HookManager::Call(ResourceManagerUpdateResourcesHk);
@@ -1387,6 +1389,7 @@ ModLoader::ModLoader(FileSuperBundleManager* superBundleManager, ModData modData
         { HOOK_OFFSET(0x140220EF0), ResourceManagerStartUpdateThreadHk },
         { HOOK_OFFSET(0x140188E00), MainLoopInitResourceManagerHk },
         { HOOK_OFFSET(0x14022C230), ResourceManagerUpdateResourcesHk },
+        { HOOK_OFFSET(0x14083C1F0), ResourceUnregisterProbeHk },
         { HOOK_OFFSET(0x140222830), ResourceManagerCompartmentResolveReferencesHk },
         { HOOK_OFFSET(0x14114D8E0), BundleManagerLoadBundleHk },
         { OFFSET_RUNTIMEDATABASEDOMAIN_FETCHNEWLYLOADEDPARTITIONS, RuntimeDatabaseDomainFetchNewlyLoadedPartitionsHk },
