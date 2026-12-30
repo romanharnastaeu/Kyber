@@ -1,0 +1,32 @@
+# Only for this fork: builds the module for testing. No secrets, no upload to KYBER's servers.
+name: Test Module
+
+on:
+  push:
+    branches: [ 'test/**' ]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-module-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.repository != 'ArmchairDevelopers/Kyber'
+    runs-on: windows-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Build
+        working-directory: Module
+        run: bazel --output_user_root="C:\bz" build --config=release --verbose_failures Kyber
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Kyber-${{ github.sha }}
+          path: Module/bazel-bin/Kyber.dll
+          if-no-files-found: error
+          retention-days: 14
