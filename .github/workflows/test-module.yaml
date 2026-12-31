@@ -21,9 +21,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           submodules: recursive
+      - uses: actions/cache@v4
+        with:
+          path: C:\bzcache
+          key: module-${{ github.run_id }}
+          restore-keys: module-
       - name: Build
         working-directory: Module
-        run: bazel --output_user_root="C:\bz" build --config=release --verbose_failures Kyber
+        run: bazel --output_user_root="C:\bz" build --config=release --disk_cache=C:/bzcache --verbose_failures Kyber
       - uses: actions/upload-artifact@v4
         with:
           name: Kyber-${{ github.sha }}

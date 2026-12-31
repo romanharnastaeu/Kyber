@@ -33,7 +33,10 @@ void FindList(u64 registry, u64 resource)
     {
         const u64 p = Q(registry + o);
         if (p == resource)
-            KYBER_LOG(Info, "[Probe] direct: registry+0x" << std::hex << o), ++found;
+            {
+                KYBER_LOG(Info, "[Probe] direct: registry+0x" << std::hex << o);
+                ++found;
+            }
         u64 block[512];
         for (u64 part = 0; part < 64 && found < 12; ++part)
         {
@@ -50,7 +53,10 @@ void FindList(u64 registry, u64 resource)
                 if (part < 8 && (block[i] & 7) == 0 && block[i] != resource && Read(block[i], node, sizeof(node)))
                     for (int k = 0; k < 8; ++k)
                         if (node[k] == resource && found < 12)
-                            KYBER_LOG(Info, "[Probe] two deep: [[registry+0x" << std::hex << o << "]+0x" << part * sizeof(block) + i * 8 << "]+0x" << k * 8), ++found;
+                            {
+                                KYBER_LOG(Info, "[Probe] two deep: [[registry+0x" << std::hex << o << "]+0x" << part * sizeof(block) + i * 8 << "]+0x" << k * 8);
+                                ++found;
+                            }
             }
         }
     }
